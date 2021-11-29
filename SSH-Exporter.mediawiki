@@ -92,7 +92,7 @@ The <code>modules</code> defined in the SSH exporter configuration needs to be a
 The current configuration can be found in this repository under <code>prometheus/ssh_exporter/ssh_exporter.yml</code>.
 
 == Starting as a service ==
-'''''See also: [https://github.com/101011101001010/Prometheus-Grafana/wiki/Prometheus-Setup#Starting_as_a_service Prometheus - Starting as a service]'''''
+'''''See also: [https://github.com/101011101001010/Prometheus-Grafana/wiki/Prometheus#Starting_as_a_service Prometheus - Starting as a service]'''''
 
 The service configuration file can be found in this repository under <code>prometheus/ssh_exporter/ssh-exporter.service</code>.  
 
