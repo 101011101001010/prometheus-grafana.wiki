@@ -96,3 +96,8 @@ The current configuration can be found in this repository under <code>prometheus
 
 The service configuration file can be found in this repository under <code>prometheus/ssh_exporter/ssh-exporter.service</code>.  
 
+The service can be enabled and started using the following commands
+<source>
+sudo systemctl enable ssh-exporter
+sudo systemctl start ssh-exporter
+</source>
