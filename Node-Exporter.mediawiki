@@ -92,8 +92,8 @@ Subsequently, additional <code>.prom</code> files may be added to the same direc
 The current textfile collector setup / configuration can be found in this repository under <code>prometheus/node_exporter/textfile_collectors</code>.
 
 == SSH Exporter ==
-'''''See [https://github.com/101011101001010/Prometheus-Grafana/wiki/SSH-Exporter SSH Exporter]'''''
+'''''See [https://github.com/101011101001010/prometheus-grafana/wiki/SSH-Exporter SSH Exporter]'''''
 
 == Blackbox Exporter ==
-'''''See [https://github.com/101011101001010/Prometheus-Grafana/wiki/Blackbox-Exporter Blackbox Exporter]'''''
+'''''See [https://github.com/101011101001010/prometheus-grafana/wiki/Blackbox-Exporter Blackbox Exporter]'''''
 
