@@ -64,7 +64,7 @@ Prometheus needs to be configured to scrape from the Blackbox Exporter. An examp
         action: labeldrop
 </source>
 
-By default, the exporter runs on port <code>9312</code> and the metrics path is <code>/ssh</code>. The configuration also uses [https://github.com/101011101001010/Prometheus-Grafana/wiki/Prometheus-Setup#Target_Relabeling target relabeling as described in the Prometheus setup]. 
+By default, the exporter runs on port <code>9312</code> and the metrics path is <code>/ssh</code>. The configuration also uses [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Target_Relabeling target relabeling as described in the Prometheus setup]. 
 
 The <code>modules</code> defined in the SSH exporter configuration needs to be assigned to the <code>static_configs -> targets</code>. From current observations, a module can be assigned to multiple targets, but multiple modules may not be assigned to a target. For example:
 
@@ -92,7 +92,7 @@ The <code>modules</code> defined in the SSH exporter configuration needs to be a
 The current configuration can be found in this repository under <code>prometheus/ssh_exporter/ssh_exporter.yml</code>.
 
 == Starting as a service ==
-'''''See also: [https://github.com/101011101001010/Prometheus-Grafana/wiki/Prometheus#Starting_as_a_service Prometheus - Starting as a service]'''''
+'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Starting_as_a_service Prometheus - Starting as a service]'''''
 
 The service configuration file can be found in this repository under <code>prometheus/ssh_exporter/ssh-exporter.service</code>.  
 
