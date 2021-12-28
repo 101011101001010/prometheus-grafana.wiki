@@ -3,6 +3,7 @@ __NOTOC__
 === [[Home|Home]] ===
 ----
 === Documentations ===
+==== [[Docker Compose|Docker Compose]] ====
 ==== [[Prometheus|Prometheus]] ====
 ==== [[Node Exporter|- Node Exporter]] ====
 ==== [[SSH Exporter|- SSH Exporter]] ====
