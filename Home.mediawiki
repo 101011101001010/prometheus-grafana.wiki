@@ -1,5 +1,8 @@
 = Documentation =
-Documentations for setting up Prometheus, Grafana, and the various exporters can be found at the sidebar.
+
+The preliminary Docker Compose setup is ready and the documentation can be found [https://github.com/101011101001010/prometheus-grafana/wiki/Docker-Compose here].
+
+The old documentations for setting up Prometheus, Grafana, and the various exporters can still be found at the sidebar for reference.
 
 = Exploration Summary =
 == Prometheus Alert Manager ==
