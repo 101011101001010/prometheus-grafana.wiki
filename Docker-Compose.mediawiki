@@ -1,0 +1,83 @@
+The following tools are part of the Compose:
+
+# Prometheus
+# Blackbox Exporter
+# SSH Exporter
+# Smokeping Prober
+# Grafana
+# Loki
+
+Currently, the PerfSONAR exporter has been excluded pending further tweaks. Please setup the exporter [https://github.com/101011101001010/prometheus-grafana/wiki/PerfSONAR-Archive-Crawler using the old instructions] for the time being.
+
+AlertManager is still WIP and will be included in Compose when ready.
+
+= Setup =
+
+1. Download the necessary files from the repository's release page, and extract the content to a '''permanent''' location.
+
+<source lang="bash">
+sudo wget https://github.com/101011101001010/prometheus-grafana/releases/download/1.0.0/prometheus-server.tar.gz
+tar xvfz prometheus-server.tar.gz
+</source>
+
+2. Run Docker Compose.
+
+<source lang="bash">
+docker-compose up -d
+</source>
+
+= Configuration =
+
+The tools have been pre-configured and the configuration files can be found under the <code>configs</code> folder. Each configuration folder is bind mounted to its corresponding container under <code>/etc/folder-name</code> with the exception of Grafana. 
+
+Additionally, please take note of the default ports used and configure them in case of any clashes in <code>docker-compose.yml</code>.
+
+{| class="wikitable" style="text-align: center;"
+|'''Tool'''
+|'''Bind Source (Host)'''
+|'''Bind Target (Container)'''
+|'''Port'''
+|'''Config Reference'''
+|-
+|Prometheus
+|<code>configs/prometheus</code>
+|<code>/etc/prometheus</code>
+|9090
+|[https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Configuration Prometheus - Configuration]
+|-
+|SSH Exporter
+|<code>configs/ssh-exporter</code>
+|<code>/etc/ssh-exporter</code>
+|9312
+|[https://github.com/101011101001010/prometheus-grafana/wiki/SSH-Exporter#Configuration SSH Exporter - Configuration]
+|-
+|Blackbox Exporter
+|<code>configs/blackbox-exporter</code>
+|<code>/etc/blackbox-exporter</code>
+|9115
+|[https://github.com/101011101001010/prometheus-grafana/wiki/Blackbox-Exporter#Configuration Blackbox Exporter - Configuration]
+|-
+|Smokeping Prober
+|N/A
+|N/A
+|9374
+|[https://github.com/101011101001010/prometheus-grafana/wiki/Smokeping-Prober#Configuration Smokeping Prober - Configuration]
+|-
+|Grafana
+|<code>configs/grafana</code>
+|<code>/var/lib/grafana</code>
+|3000
+|N/A
+|-
+|Loki
+|<code>configs/loki</code>
+|<code>/etc/loki</code>
+|3100
+|N/A
+|}
+
+As the entire folder is bind mounted, additional files may be added into the specified folders for the container to access, if necessary.
+
+== Note on Grafana ==
+
+The Grafana config folder comprises the entire Grafana database. As such, do take note that changes made to the Grafana dashboard will be reflected on the host machine. '''Please exercise caution when attempting to replace the Grafana config folder / database.'''
