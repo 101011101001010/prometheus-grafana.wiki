@@ -11,12 +11,17 @@ unzip "[loki/promtail]-linux-amd64.zip"
 </source>
 
 == Configuration ==
-Loki and Promtail can generally be used out of the box using the default configuration, which can be obtained via GitHub. A copy of the configuration files can also be found in this repository under <code>grafana/loki</code>.
+<s>Loki and Promtail can generally be used out of the box using the default configuration, which can be obtained via GitHub. A copy of the configuration files can also be found in this repository under <code>grafana/loki</code>.
 
 <source>
 sudo wget https://raw.githubusercontent.com/grafana/loki/master/cmd/loki/loki-local-config.yaml
 sudo wget https://raw.githubusercontent.com/grafana/loki/main/clients/cmd/promtail/promtail-local-config.yaml
 </source>
+</s>
+
+'''<nowiki>[Docker Compose update]</nowiki>''' Please use these configuration files instead:
+*[https://github.com/101011101001010/prometheus-grafana/blob/master/configs/loki/loki.yml Loki]
+*[https://github.com/101011101001010/prometheus-node/blob/master/configs/promtail/promtail.yml Promtail]
 
 The extracted binaries (obtained in [https://github.com/101011101001010/prometheus-grafana/wiki/Loki-and-Promtail#download '''''Download''''']) will need to be made executable.
 <source>
