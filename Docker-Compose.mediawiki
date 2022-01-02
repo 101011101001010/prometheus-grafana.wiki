@@ -64,16 +64,19 @@ Additionally, please take note of the default ports used and configure them in c
 |[https://github.com/101011101001010/prometheus-grafana/wiki/Smokeping-Prober#Configuration Smokeping Prober - Configuration]
 |-
 |Grafana
-|<code>configs/grafana</code>
+|<code>data/grafana</code>
 |<code>/var/lib/grafana</code>
 |3000
 |N/A
 |-
-|Loki
+|rowspan="2"|Loki
 |<code>configs/loki</code>
 |<code>/etc/loki</code>
-|3100
-|N/A
+|rowspan="2"|3100
+|rowspan="2"|N/A
+|-
+|<code>data/loki</code>
+|<code>/tmp/loki</code>
 |}
 
 As the entire folder is bind mounted, additional files may be added into the specified folders for the container to access, if necessary.
