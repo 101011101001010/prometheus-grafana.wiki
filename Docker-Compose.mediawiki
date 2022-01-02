@@ -73,14 +73,15 @@ Additionally, please take note of the default ports used and configure them in c
 |<code>configs/loki</code>
 |<code>/etc/loki</code>
 |rowspan="2"|3100
-|rowspan="2"|N/A
+|[https://github.com/101011101001010/prometheus-grafana/wiki/Loki#ingesting-older-logs-on-loki Ingesting older logs on Loki]
 |-
 |<code>data/loki</code>
 |<code>/tmp/loki</code>
+|
 |}
 
 As the entire folder is bind mounted, additional files may be added into the specified folders for the container to access, if necessary.
 
-== Note on Grafana ==
+== Note on Grafana and Loki ==
 
-The Grafana config folder comprises the entire Grafana database. As such, do take note that changes made to the Grafana dashboard will be reflected on the host machine. '''Please exercise caution when attempting to replace the Grafana config folder / database.'''
+The Grafana and Loki data folders comprises the entire Grafana database and Loki ingested log chunks respectively. As such, do take note that changes made to the Grafana dashboard and logs ingested by Loki will be reflected on the host machine. '''Please exercise caution when attempting to replace the Grafana or Loki data folder or its contents.'''
