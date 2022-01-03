@@ -6,7 +6,6 @@ This project explores the capabilities of Prometheus, its various exporters, and
 # Graylog
 
 The table below illustrates the relationship between these tools:
-<br/>
 
 {| class="wikitable"
 ! S/N
