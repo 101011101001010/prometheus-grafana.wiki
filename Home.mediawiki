@@ -14,40 +14,46 @@ This project explores the capabilities of Prometheus, its various exporters, and
 | N/A
 |-
 | 2
+| Prometheus AlertManager
+| Server
+| Alerting manager for Prometheus
+| N/A
+|-
+| 3
 | Grafana
 | Server
 | Dashboard tool for visualising metrics stored in Prometheus
 | N/A
 |-
-| 3
+| 4
 | Node Exporter
 | Remote Host
 | Collects metrics of the host machine - ex. RAM, memory, load.
 | rowspan="3" | Nagios
 |-
-| 4
+| 5
 | Blackbox Exporter
 | Server
 | Probes target hosts for response status and time
 |-
-| 5
+| 6
 | SSH Exporter
 | Server
 | Checks SSH availability of target hosts
 |-
-| 6
+| 7
 | Smokeping Prober
 | Server
 | Sends out a burst of pings at set interval and stores the results as a histogram.
 | Smokeping
 |-
-| 7
+| 8
 | Grafana Promtail
 | Remote Host
 | Ingest and extract data labels from logs on the host machine.
 | rowspan="2" | Graylog
 |-
-| 8
+| 9
 | Grafana Loki
 | Server
 | Processes and stores logs pushed by Promtail.
