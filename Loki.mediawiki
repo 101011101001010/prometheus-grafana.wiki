@@ -1,43 +1,6 @@
-= Setup =
-Loki is installed on the <u>'''server'''</u> machine, while Promtail is installed on the <u>'''client'''</u> machine.
+Most of the configuration for Loki are default and can be found [https://raw.githubusercontent.com/grafana/loki/master/cmd/loki/loki-local-config.yaml on the official repository].
 
-== Download ==
-Both Loki and Promtail binaries can be downloaded via GitHub: https://github.com/grafana/loki/releases
-
-'''Replace [version_number] with desired version, and [loki/promtail] accordingly. Make sure the versions match for both Loki and Promtail.'''
-<source>
-sudo wget https://github.com/grafana/loki/releases/download/v[version-number]/[loki/promtail]-linux-amd64.zip
-unzip "[loki/promtail]-linux-amd64.zip"
-</source>
-
-== Configuration ==
-<s>Loki and Promtail can generally be used out of the box using the default configuration, which can be obtained via GitHub. A copy of the configuration files can also be found in this repository under <code>grafana/loki</code>.
-
-<source>
-sudo wget https://raw.githubusercontent.com/grafana/loki/master/cmd/loki/loki-local-config.yaml
-sudo wget https://raw.githubusercontent.com/grafana/loki/main/clients/cmd/promtail/promtail-local-config.yaml
-</source>
-</s>
-
-'''<nowiki>[Docker Compose update]</nowiki>''' Please use these configuration files instead:
-*[https://github.com/101011101001010/prometheus-grafana/blob/master/configs/loki/loki.yml Loki]
-*[https://github.com/101011101001010/prometheus-node/blob/master/configs/promtail/promtail.yml Promtail]
-
-The extracted binaries (obtained in [https://github.com/101011101001010/prometheus-grafana/wiki/Loki-and-Promtail#download '''''Download''''']) will need to be made executable.
-<source>
-sudo chmod a+x "loki-linux-amd64"
-sudo chmod a+x "promtail-linux-amd64"
-</source>
-
-The binaries can then be started with a configuration file argument.
-<source>
-loki-linux-amd64 -config.file /path/to/loki-local-config.yaml
-promtail-linux-amd64 -config.file /path/to/promtail-local-config.yaml
-</source>
-
-Keep in mind that Loki and Promtail may be running on different machines.
-
-=== Ingesting older logs on Loki ===
+== Ingesting older logs on Loki ==
 By default, Loki does not ingest logs that are older than a period of time (default: 30 mins). To override that behaviour, the following configurations need to be added to <code>loki.yml</code>:
 
 <source lang="yaml">
@@ -48,38 +11,3 @@ limits_config:
 ingester:
   max_chunk_age: 336h # period of time to allow ingestion x 2, in this case: allow up to 7 days of older logs (336h = 14 days)
 </source>
-
-
-== Starting as a service ==
-'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Starting_as_a_service Prometheus - Starting as a service]'''''
-
-The service configuration files can be found in this repository under <code>grafana/loki/loki.service</code> and <code>grafana/loki/promtail.service</code>.  
-
-The services can be enabled and started using the following commands
-<source>
-sudo systemctl enable loki
-sudo systemctl start loki
-
-sudo systemctl enable promtail
-sudo systemctl start promtail
-</source>
-
-= Sample Log Generation =
-Sample eduroam logs can be generated via the log_gen python application found under <code>grafana/loki/log_gen</code>, which outputs to the folder <code>log_gen/logs/log.log</code>. The Promtail configuration file will need to be modified accordingly to point to this folder.
-<source lang="yml">
-scrape_configs:
-- job_name: samplelogs
-  static_configs:
-  - targets:
-      - localhost
-  - labels:
-      job: samplelogs
-      _ _path_ _: "/path/to/log_gen/logs/log.log" # Modify the path accordingly.
-      # There should not be spaces between the underscores, but wiki formatting breaks double underscores.
-</source>
-
-= Using Loki as a data source on Grafana =
-
-'''''See: [https://github.com/101011101001010/Prometheus-Grafana/wiki/Grafana#data-sources Grafana - Data Sources]'''''
-
-Follow the instructions found in the above link. Choose <code>Loki</code> at step 3 instead of <code>Prometheus</code>.
