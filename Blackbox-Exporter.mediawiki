@@ -1,23 +1,7 @@
-The Blackbox Exporter probes HTTP / HTTPS endpoints and outputs the latencies. 
+The exporter does not require additional configuration. Instead, probing configuration is done on Prometheus itself. 
 
-= Setup =
-The exporter is installed on the <u>'''server'''</u> machine.
-
-== Download ==
-The exporter can be downloaded via GitHub: https://github.com/prometheus/blackbox_exporter/releases
-<source>
-sudo wget https://github.com/prometheus/blackbox_exporter/releases/download/v[version_number]/blackbox-[version_number].linux-amd64.tar.gz
-tar xvfz blackbox-[version_number].linux-amd64.tar.gz
-</source>
-
-== Configuration ==
-
-The exporter does not require additional configuration. Instead, probing configuration is done on Prometheus itself. However, the exporter needs to be started with the <code>CAP_NET_RAW</code> capability and the config file argument. 
-<source>
-prometheus-blackbox-exporter --config.file /path/to/blackbox.yml
-</source>
-
-=== Probe Configuration ===
+== Probe Configuration ==
+'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Scraping Prometheus - Scraping]'''''
 
 Typically, a probe configuration looks like this:
 
@@ -41,20 +25,3 @@ Typically, a probe configuration looks like this:
       - target_label: __address__
         replacement: 127.0.0.1:9115 # Actual endpoint of blackbox exporter
 </source>
-
-By default, the exporter runs on port <code>9115</code> and the metrics path is <code>/probe</code>. The configuration should be appended to the main <code>prometheus.yml</code> configuration file.
-
-=== Current Configuration ===
-The current configuration can be found in this repository under <code>prometheus/blackbox_exporter/blackbox.yml</code>. Do note that this is the default configuration file that comes with the exporter.
-
-== Starting as a service ==
-'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Starting_as_a_service Prometheus - Starting as a service]'''''
-
-The service configuration file can be found in this repository under <code>prometheus/blackbox_exporter/blackbox-exporter.service</code>.  
-
-The service can be enabled and started using the following commands
-<source>
-sudo systemctl enable blackbox-exporter
-sudo systemctl start blackbox-exporter
-</source>
-
