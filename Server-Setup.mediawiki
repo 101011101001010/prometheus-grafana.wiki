@@ -1,6 +1,3 @@
-= Server Setup =
-This page contains installation and configuration instructions for the server-side tools.
-
 == Installation ==
 1. Download the necessary files from the repository's release page, and extract the content to a '''permanent''' location.
 
