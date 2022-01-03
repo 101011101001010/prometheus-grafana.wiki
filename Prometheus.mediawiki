@@ -43,7 +43,7 @@ The actual scrape target resides in the last line, under <code>replacement</code
 === Unverified issues / Things to note ===
 Currently, every configuration done so far has a '''single target'''. It has yet to be verified how the relabeling configuration / querying will be like when there are multiple targets specified.
 
-== AlertManager ==
+== AlertManager Instance & Rules ==
 An AlertManager instance can be bound to Prometheus with the following configuration:
 
 <source lang="yaml">
