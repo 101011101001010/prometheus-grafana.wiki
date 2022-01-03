@@ -9,8 +9,8 @@ The table below illustrates the relationship between these tools:
 
 {| class="wikitable"
 ! S/N
-! Tool used in this project
-! Inspired from
+! Tool
+! Inspiration
 ! Description
 |-
 | rowspan="3" | <nowiki>#1</nowiki>
