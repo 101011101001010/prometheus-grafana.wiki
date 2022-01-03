@@ -43,7 +43,7 @@ The actual scrape target resides in the last line, under <code>replacement</code
 === Unverified issues / Things to note ===
 Currently, every configuration done so far has a '''single target'''. It has yet to be verified how the relabeling configuration / querying will be like when there are multiple targets specified.
 
-== AlertManager Instance & Rules ==
+== AlertManager ==
 An AlertManager instance can be bound to Prometheus with the following configuration:
 
 <source lang="yaml">
@@ -57,6 +57,8 @@ alerting:
             - host.docker.internal:9093 # IP address and port of the AlertManager container
 </source>
 
+=== Rules ===
+'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/AlertManager#labels-and-annotations AlertManager - Labels and Annotations]'''''
 A typical alert rule looks like this:
 
 <source lang="yaml">
