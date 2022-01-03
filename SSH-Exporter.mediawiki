@@ -1,27 +1,5 @@
-The SSH exporter checks if an endpoint can be accessed via SSH. 
-
-= Setup =
-The exporter is installed on the <u>'''server'''</u> machine.
-
-== Download ==
-The exporter can be downloaded via GitHub or Go.
-
-'''GitHub:''' https://github.com/treydock/ssh_exporter/releases
-<source>
-sudo wget https://github.com/treydock/ssh_exporter/releases/download/v[version_number]/ssh_exporter-[version_number].linux-amd64.tar.gz
-tar xvfz ssh_exporter-[version_number].linux-amd64.tar.gz
-</source>
-
-'''Go:''' github.com/treydock/ssh_exporter
-<source>
-go get github.com/treydock/ssh_exporter
-</source>
-
-== Configuration ==
-Create a configuration file for the exporter.
-<source>sudo touch ssh_exporter.yml</source>
-
-Typically, the configuration file looks like this:
+== SSH Configuration ==
+Typically, configuration for checking an SSH endpoint looks like this:
 <source lang='yml'>
 modules:
   [module_name]:
@@ -38,7 +16,9 @@ Note: the parameters in square brackets are placeholders.
 
 The SSH exporter has a limitation: the private keys used <u>'''must not'''</u> have a passphrase.
 
-=== Prometheus ===
+== Prometheus Scraping ==
+'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Scraping Prometheus - Scraping]'''''
+
 Prometheus needs to be configured to scrape from the Blackbox Exporter. An example configuration is as follows:
 
 <source lang='yml'>
@@ -69,7 +49,7 @@ By default, the exporter runs on port <code>9312</code> and the metrics path is 
 The <code>modules</code> defined in the SSH exporter configuration needs to be assigned to the <code>static_configs -> targets</code>. From current observations, a module can be assigned to multiple targets, but multiple modules may not be assigned to a target. For example:
 
 '''Valid configuration:'''
-<source>
+<source lang='yml'>
   - targets:
     - myhost.com:22
     - anotherhost.com:22
@@ -78,7 +58,7 @@ The <code>modules</code> defined in the SSH exporter configuration needs to be a
 </source>
 
 '''Invalid configuration:'''
-<source>
+<source lang='yml'>
   - targets:
     - myhost.com:22
     - anotherhost.com:22
@@ -86,18 +66,4 @@ The <code>modules</code> defined in the SSH exporter configuration needs to be a
       module: 
         - somemodule
         - someothermodule
-</source>
-
-=== Current Configuration ===
-The current configuration can be found in this repository under <code>prometheus/ssh_exporter/ssh_exporter.yml</code>.
-
-== Starting as a service ==
-'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Starting_as_a_service Prometheus - Starting as a service]'''''
-
-The service configuration file can be found in this repository under <code>prometheus/ssh_exporter/ssh-exporter.service</code>.  
-
-The service can be enabled and started using the following commands
-<source>
-sudo systemctl enable ssh-exporter
-sudo systemctl start ssh-exporter
 </source>
