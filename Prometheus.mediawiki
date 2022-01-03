@@ -1,4 +1,7 @@
 == Scraping ==
+
+'''''Note: Some of the scraping configuration are explained in the respective tool's wiki page.'''''
+
 Typically, a configuration for a Prometheus scrape target looks like this:
 
 <source lang="yaml">
