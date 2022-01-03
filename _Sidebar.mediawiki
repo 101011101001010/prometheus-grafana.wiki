@@ -5,8 +5,7 @@ __NOTOC__
 === [https://github.com/101011101001010/prometheus-node/wiki Remote Host Repository Wiki] ===
 ----
 === Server-side configuration: ===
-=== [[Prometheus|- Prometheus]] ===
-=== [[AlertManager|- AlertManager]] ===
+=== [[Prometheus|- Prometheus & AlertManager]] ===
 === [[Grafana|- Grafana]] ===
 === [[Loki|- Loki]] ===
 === [[SSH Exporter|- SSH Exporter]] ===
