@@ -40,5 +40,34 @@ Typically, a relabel configuration looks like this:
 
 The actual scrape target resides in the last line, under <code>replacement</code>, while the label resides under <code>static_configs -> targets</code>
 
-== Unverified issues / Things to note ==
+=== Unverified issues / Things to note ===
 Currently, every configuration done so far has a '''single target'''. It has yet to be verified how the relabeling configuration / querying will be like when there are multiple targets specified.
+
+== AlertManager ==
+An AlertManager instance can be bound to Prometheus with the following configuration:
+
+<source lang="yaml">
+rule_files:
+  - rules.yml # alerting rules
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - host.docker.internal:9093 # IP address and port of the AlertManager container
+</source>
+
+A typical alert rule looks like this:
+
+<source lang="yaml">
+- alert: AlertName # Alert name
+  expr: some_query > 0 # Expression for the alert to check
+  for: 1m # How long to check for before alerting (if expr evaluates to true)
+  annotations: # Used for alert email
+    title: 'Some Subject - {{ $labels.instance }}'
+    summary: 'Query value: {{ $value }}'
+  labels: 
+    severity: 'Critical'
+</source>
+
+
