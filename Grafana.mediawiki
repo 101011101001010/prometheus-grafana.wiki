@@ -1,37 +1,10 @@
-= Setup =
-Grafana is installed on the <u>'''server'''</u> machine.
+Grafana can be used out of the box immediately. The dashboard can be found at <code>[host]:3000</code>.
 
-== Download ==
-The Grafana binaries and configuration files can be downloaded and installed via the following commands:
-
-'''Replace [version_number] with desired Grafana version'''
-<source>
-sudo wget https://dl.grafana.com/enterprise/release/grafana-enterprise_[version_number]_amd64.deb
-sudo dpkg -i grafana-enterprise_[version_number]_amd64.deb
-</source>
-
-The Grafana binaries / configuration files should automatically be installed at their respective locations without user intervention.
-
-== Configuration ==
-
-Grafana can be used out of the box immediately. 
-
-== Starting as a service ==
-The service configuration file and service user should automatically be created.
-
-The service can be enabled and started using the following commands
-<source>
-sudo systemctl enable grafana-server
-sudo systemctl start grafana-server
-</source>
-
-= Grafana Dashboard =
-
-The dashboard can be found at <code>[host]:3000</code>.
+Take note that changes made to the Grafana dashboard is reflected in the <code>data</code> folder on the host machine.
 
 == Data Sources ==
 
-Grafana can take in Prometheus metrics via the following steps:
+Grafana can take in Prometheus metrics and Loki logs via the following steps:
 
 '''1. Navigate to <code>Data sources</code>.'''
 
@@ -43,11 +16,11 @@ Grafana can take in Prometheus metrics via the following steps:
 [[https://github.com/101011101001010/prometheus-grafana/blob/master/_wiki/Grafana-DataSource-01.PNG]]
 
 
-'''3. Select <code>Prometheus</code>.'''
+'''3. Select <code>Prometheus</code> (or Loki).'''
 
 [[https://github.com/101011101001010/prometheus-grafana/blob/master/_wiki/Grafana-DataSource-02.PNG]]
 
 
-'''4. Enter the endpoint for Prometheus (default: <code>http://localhost:9000</code>).'''
+'''4. Enter the endpoint for Prometheus (or Loki).'''
 
 [[https://github.com/101011101001010/prometheus-grafana/blob/master/_wiki/Grafana-DataSource-03.PNG]]
