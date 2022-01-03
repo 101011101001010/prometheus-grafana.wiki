@@ -20,7 +20,7 @@ A typical email receiver configuration looks like this:
 
 == Labels and Annotations ==
 '''''See also:'''''
-* '''''[https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#alertmanager-instance--rules Prometheus - AlertManager Instance & Rules]'''''
+* '''''[https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#alertmanager Prometheus - AlertManager]'''''
 * '''''[https://prometheus.io/docs/alerting/latest/notification_examples Prometheus Alert Notification Examples]'''''
 
 Annotations set in individual rules can be accessed by the AlertManager instance via <code>.CommonAnnotations.someAnnotationName</code>. Several labels such as the instance, alert severity are also exposed via <code>.CommonLabels.someLabelName</code>. Refer to the reference links above for more details.
