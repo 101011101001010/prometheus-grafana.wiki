@@ -58,8 +58,6 @@ alerting:
 </source>
 
 === Rules ===
-'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/AlertManager#labels-and-annotations AlertManager - Labels and Annotations]'''''
-
 A typical alert rule looks like this:
 
 <source lang="yaml">
@@ -73,4 +71,28 @@ A typical alert rule looks like this:
     severity: 'Critical'
 </source>
 
+=== Labels and Annotations ===
+'''''See also:'''''
+* '''''[https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#alertmanager Prometheus - AlertManager]'''''
+* '''''[https://prometheus.io/docs/alerting/latest/notification_examples Prometheus Alert Notification Examples]'''''
+
+Annotations set in individual rules can be accessed by the AlertManager instance via <code>.CommonAnnotations.someAnnotationName</code>. Several labels such as the instance, alert severity are also exposed via <code>.CommonLabels.someLabelName</code>. Refer to the reference links above for more details.
+
+=== Email Receivers ===
+A typical email receiver configuration looks like this:
+
+<source lang="yaml">
+  - name: 'receiver_identifier'
+    email_configs:
+      - to: email@to.send.to
+        from: email@from.somewhere
+        smarthost: SMTPhost:port
+        auth_username: email@from.somewhere # typically same as from 
+        auth_identity: email@from.somewhere # typically same as from 
+        auth_password: somepassword
+        send_resolved: true # whether to send an email when an alert is resolved
+        headers: # template for subject and body (html)
+          subject: '[{{ if eq .Status "firing" }}{{ .CommonLabels.severity }}{{ else }}RESOLVED{{ end }}] {{ .CommonAnnotations.title }}'
+        html: '{{ if eq .Status "firing" }}{{ .CommonAnnotations.summary }}{{ else }}Issue has been resolved.{{ end }}<br/><br/>Instance: {{ .CommonLabels.instance }}<br/>Job: {{ .CommonLabels.job }}<br/>Alert name: {{ .CommonLabels.alertname }}'
+</source>
 
