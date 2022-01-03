@@ -69,3 +69,13 @@ Do take note that any changes made to the Grafana dashboards, and any new logs i
 By default, the <code>unless-stopped</code> restart policy is applied to all the containers.
 
 Details and explanation regarding the configuration of each tool can be found in their respective wiki page.
+
+=== Smokeping Prober Targets ===
+Probe targets are embedded in the commands for Smokeping Prober. For example:
+
+<source lang="yaml">
+smokeping-prober:
+  command:
+    - "157.245.207.125" # tells the prober to probe this IP address
+    - "google.com" # tells the prober to probe this host
+</source>
