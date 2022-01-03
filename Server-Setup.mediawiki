@@ -1,5 +1,7 @@
-= Installation =
+= Server Setup =
+This page contains installation and configuration instructions for the server-side tools.
 
+== Installation ==
 1. Download the necessary files from the repository's release page, and extract the content to a '''permanent''' location.
 
 <source lang="bash">
@@ -13,7 +15,7 @@ tar xvfz prometheus-server.tar.gz
 docker-compose up -d
 </source>
 
-= Docker Compose Configuration =
+== Docker Compose Configuration ==
 Every container, bar the PerfSONAR crawler, has a pre-existing, official image found on either Docker Hub or quay.io. As such, no image needs to be built. However, the configuration files (in the <code>configs</code> folder) and data folders (in the <code>data</code> folder) will need to be bind mounted to their respective containers. Most of the containers will require a specific to be exposed as well. 
 
 The table below illustrates the complete list of bind mounts and port(s) exposed for each container:
