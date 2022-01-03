@@ -1,16 +1,15 @@
 __NOTOC__
 ----
-=== [[Home|Prometheus / Grafana Monitoring System]] ===
-==== [[Server Setup|- Server Setup]] ====
-==== [https://github.com/101011101001010/prometheus-node/wiki - Remote Host Setup] ====
+=== [[Home|Home]] ===
+=== [[Server Setup|Server Setup]] ===
+=== [https://github.com/101011101001010/prometheus-node/wiki Remote Host Repository Wiki] ===
 ----
-=== Configuration Documentations ===
-==== [[Prometheus|Prometheus]] ====
-==== [[Node Exporter|- Node Exporter]] ====
-==== [[SSH Exporter|- SSH Exporter]] ====
-==== [[Blackbox Exporter|- Blackbox Exporter]] ====
-==== [[Smokeping Prober|- Smokeping Prober]] ====
-==== [[PerfSONAR Archive Crawler|- PerfSONAR Crawler]] ====
-==== [[Grafana|Grafana]] ====
-==== [[Loki and Promtail|- Loki and Promtail]] ====
+=== Server-side configuration: ===
+=== [[Prometheus|- Prometheus]] ===
+=== [[Grafana|- Grafana]] ===
+=== [[Loki|- Loki]] ===
+=== [[SSH Exporter|- SSH Exporter]] ===
+=== [[Blackbox Exporter|- Blackbox Exporter]] ===
+=== [[Smokeping Prober|- Smokeping Prober]] ===
+=== [[PerfSONAR Archive Crawler|- PerfSONAR Crawler]] ===
 ----
