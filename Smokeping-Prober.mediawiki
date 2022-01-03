@@ -1,27 +1,3 @@
-Smokeping Prober attempts to emulate Smokeping by burst pinging an endpoint and outputs the results as histograms.
+'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Server-Setup#smokeping-prober-targets Server Setup - Smokeping Prober Targets]'''''
 
-= Setup =
-The prober is installed on the <u>'''server'''</u> machine.
-
-== Download ==
-The SSH exporter can be downloaded via Go: github.com/superq/smokeping_prober
-<source>
-go get github.com/superq/smokeping_prober
-</source>
-
-== Configuration ==
-The prober does not require additional configuration. Instead, configuration is done on Prometheus itself. However, the prober needs to be started with the <code>CAP_NET_RAW</code> capability, alongside a list of target hosts as arguments. 
-<source>
-smokeping_prober myhost.com myhost2.com myhost3.com ...
-</source>
-
-== Starting as a service ==
-'''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/Prometheus#Starting_as_a_service Prometheus - Starting as a service]'''''
-
-The service configuration file can be found in this repository under <code>smokeping_prober/smokeping-prober.service</code>.  
-
-The service can be enabled and started using the following commands
-<source>
-sudo systemctl enable smokeping-prober
-sudo systemctl start smokeping-prober
-</source>
+The prober does not require additional configuration. Instead, the probe targets are embedded in the container commands. 
