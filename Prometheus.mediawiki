@@ -59,6 +59,7 @@ alerting:
 
 === Rules ===
 '''''See also: [https://github.com/101011101001010/prometheus-grafana/wiki/AlertManager#labels-and-annotations AlertManager - Labels and Annotations]'''''
+
 A typical alert rule looks like this:
 
 <source lang="yaml">
