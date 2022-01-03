@@ -1,49 +1,65 @@
-= Introduction =
-This project explores the capabilities of Prometheus, its various exporters, and Grafana as a potential host and network monitoring system. The system setup is inspired from the following tools:
-
-# Nagios
-# Smokeping
-# Graylog
-
-The table below illustrates the relationship between these tools:
+= Prometheus / Grafana Monitoring Server =
+This project explores the capabilities of Prometheus, its various exporters, and Grafana as a potential host and network monitoring system. The tools used in this project are illustrated in the table below.
 
 {| class="wikitable"
 ! S/N
 ! Tool
-! Inspiration
+! Install Location
 ! Description
+! Inspired from
 |-
-| rowspan="3" | <nowiki>#1</nowiki>
+| 1
+| Prometheus
+| Server
+| Central monitor and database
+| N/A
+|-
+| 2
+| Grafana
+| Server
+| Dashboard tool for visualising metrics stored in Prometheus
+| N/A
+|-
+| 3
 | Node Exporter
+| Remote Host
+| Collects metrics of the host machine - ex. RAM, memory, load.
 | rowspan="3" | Nagios
-| rowspan="3" | Collects metrics pertaining to a host - ex. RAM, memory, load, response time, SSH status, etc.
 |-
+| 4
 | Blackbox Exporter
+| Server
+| Probes target hosts for response status and time
 |-
+| 5
 | SSH Exporter
+| Server
+| Checks SSH availability of target hosts
 |-
-| <nowiki>#2</nowiki>
+| 6
 | Smokeping Prober
-| Smokeping
+| Server
 | Sends out a burst of pings at set interval and stores the results as a histogram.
+| Smokeping
 |-
-| rowspan="2" | <nowiki>#3</nowiki>
-| Grafana Loki
-| rowspan="2" | Graylog
-| Collects and stores logs pushed by Promtail.
-|-
+| 7
 | Grafana Promtail
-| Ingest and extract data labels from logs on a host for analysis.
+| Remote Host
+| Ingest and extract data labels from logs on the host machine.
+| rowspan="2" | Graylog
+|-
+| 8
+| Grafana Loki
+| Server
+| Processes and stores logs pushed by Promtail.
 |}
 
-Prometheus acts as the central monitor and database for the listed exporters, pulling collected metrics from each and storing them in a time-series database. Grafana is used to create dashboards to visualise the metrics and logs in near real-time, pulling data from Prometheus and Loki at short, set intervals.
-
-This repository contains the configuration files, and data (if any), for the various tools mentioned above, along with a Docker Compose configuration to quickly bring up the system via Docker.
+This repository contains the configuration files, and data (if any), for the '''server-sided''' tools mentioned above, along with a Docker Compose configuration to quickly bring up those tools via Docker.
 
 == Architecture Overview ==
 -- Pending import --
 
-= Installation =
+== Installation ==
 1. Download the necessary files from the repository's release page, and extract the content to a '''permanent''' location.
 
 <source lang="bash">
@@ -57,5 +73,60 @@ tar xvfz prometheus-server.tar.gz
 docker-compose up -d
 </source>
 
-= Configuration =
+== Docker Compose Configuration ==
+Every container has a pre-existing, official image found on either Docker Hub or quay.io. As such, no image needs to be built. However, the configuration files (in the <code>configs</code> folder) and data folders (in the <code>data</code> folder) will need to be bind mounted to their respective containers. Most of the containers will require a specific to be exposed as well. 
+
+The table below illustrates the complete list of bind mounts and port(s) exposed for each container:
+
+{| class="wikitable"
+! S/N
+! Tool
+! Source (Host)
+! Target (Container)
+! Port(s)
+|-
+| 1
+| Prometheus
+| <code>configs/prometheus</code>
+| <code>/etc/prometheus</code>
+| 9090
+|-
+| 2
+| SSH Exporter
+| <code>configs/ssh-exporter</code>
+| <code>/etc/ssh-exporter</code>
+| 9312
+|-
+| 3
+| Blackbox Exporter
+| <code>configs/blackbox-exporter</code>
+| <code>/etc/blackbox-exporter</code>
+| 9115
+|-
+| 4
+| Smokeping Prober
+| N/A
+| N/A
+| 9374
+|-
+| 5
+| Grafana
+| <code>data/grafana</code>
+| <code>/var/lib/grafana</code>
+| 3000
+|-
+| rowspan="2" | 6
+| rowspan="2" | Loki
+| <code>configs/loki</code>
+| <code>/etc/loki</code>
+| rowspan="2" | 3100
+|-
+| <code>data/loki</code>
+| <code>/tmp/loki</code>
+|}
+
+Do take note that any changes made to the Grafana dashboards, and any new logs ingested by Loki, will be reflected in the <code>data</code> folder of the host machine. '''Exercise caution when managing the content of the <code>data</code> folder.'''
+
+By default, the <code>unless-stopped</code> restart policy is applied to all the containers.
+
 Details and explanation regarding the configuration of each tool can be found in their respective wiki page.
