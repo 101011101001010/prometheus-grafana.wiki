@@ -1,20 +1,7 @@
-= Setup =
-
-== Download ==
-The Prometheus binaries and configuration files can be downloaded via GitHub: https://github.com/prometheus/prometheus/releases
-
-Command reference:
-
-'''Replace [version_number] with desired Prometheus version'''
-<source>
-sudo wget https://github.com/prometheus/prometheus/releases/download/v[version_number]/prometheus-[version_number].linux-amd64.tar.gz
-tar xvfz prometheus-[version_number].linux-amd64.tar.gz
-</source>
-
-== Configuration ==
+== Scraping ==
 Typically, a configuration for a Prometheus scrape target looks like this:
 
-<source>
+<source lang="yaml">
 - job_name: 'some_job_name'
   scrape_interval: 10s
   metrics_path: /metrics
@@ -36,7 +23,7 @@ Querying metrics from Prometheus would be as follows, respectively:
 
 Typically, a relabel configuration looks like this:
 
-<source>
+<source lang="yaml">
 - job_name: 'some_job_name'
   scrape_interval: 10s
   metrics_path: /metrics
@@ -53,26 +40,5 @@ Typically, a relabel configuration looks like this:
 
 The actual scrape target resides in the last line, under <code>replacement</code>, while the label resides under <code>static_configs -> targets</code>
 
-=== Current Configuration ===
-The current Prometheus configuration can be found in this repository under <code>prometheus/prometheus.yml</code>.
-However, do take note that there are AlertManager configurations baked into it. Please move the file <code>rules.yml</code> together with <code>prometheus.yml</code>.
-
-== Starting as a service ==
-The service configuration file can be found in this repository under <code>prometheus/prometheus.service</code>, which configures Prometheus to start automatically after system restarts.
-
-A separate <code>prometheus</code> user is used, which can be added and configured using the following commands:
-<source>
-sudo useradd -rs /bin/false prometheus
-sudo chown -R prometheus: /path/that/contains/prometheus/binaries /some/other/path/with/prometheus/files
-</source>
-
-The service can be enabled and started using the following commands
-<source>
-sudo systemctl enable prometheus
-sudo systemctl start prometheus
-</source>
-
-= WIP / Unverified issues / Things to note =
+== Unverified issues / Things to note ==
 Currently, every configuration done so far has a '''single target'''. It has yet to be verified how the relabeling configuration / querying will be like when there are multiple targets specified.
-
-AlertManager documentation is still WIP.
