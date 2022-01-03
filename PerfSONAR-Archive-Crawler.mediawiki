@@ -1,9 +1,11 @@
-= Setup =
+'''Update: The crawler has been removed from Compose. Please refer to these instructions for now to get it up and running.'''
+
+== Setup ==
 The crawler can run anywhere, but should ideally be running from the PerfSONAR server machine. The crawler is a Python application, and the files can be found in this repository under <code>perfsonar</code>. 
 
 Currently, the target URL needs to be modified in the code itself, at <code>line 38</code>. After changing the target URL, simply run <code>main.py</code> and the crawler will fire up and export to the <code>/metrics</code> endpoint.
 
-= Things to note =
+== Things to note ==
 The workflow of the crawler is as follows:
 # Crawl the base archive, which contains all the tests configured on PerfSONAR.
 # Process each entry crawled, check if there is any test data present. 
