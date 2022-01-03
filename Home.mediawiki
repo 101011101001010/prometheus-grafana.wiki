@@ -1,4 +1,4 @@
-= Prometheus / Grafana Monitoring Server =
+= Prometheus / Grafana Monitoring System =
 This project explores the capabilities of Prometheus, its various exporters, and Grafana as a potential host and network monitoring system. The tools used in this project are illustrated in the table below.
 
 {| class="wikitable"
@@ -56,77 +56,7 @@ This project explores the capabilities of Prometheus, its various exporters, and
 
 This repository contains the configuration files, and data (if any), for the '''server-sided''' tools mentioned above, along with a Docker Compose configuration to quickly bring up those tools via Docker.
 
+'''Update: The PerfSONAR crawler has been temporarily removed from Compose.'''
+
 == Architecture Overview ==
 -- Pending import --
-
-== Installation ==
-1. Download the necessary files from the repository's release page, and extract the content to a '''permanent''' location.
-
-<source lang="bash">
-sudo wget https://github.com/101011101001010/prometheus-grafana/releases/download/1.0.0/prometheus-server.tar.gz
-tar xvfz prometheus-server.tar.gz
-</source>
-
-2. Run Docker Compose.
-
-<source lang="bash">
-docker-compose up -d
-</source>
-
-== Docker Compose Configuration ==
-Every container has a pre-existing, official image found on either Docker Hub or quay.io. As such, no image needs to be built. However, the configuration files (in the <code>configs</code> folder) and data folders (in the <code>data</code> folder) will need to be bind mounted to their respective containers. Most of the containers will require a specific to be exposed as well. 
-
-The table below illustrates the complete list of bind mounts and port(s) exposed for each container:
-
-{| class="wikitable"
-! S/N
-! Tool
-! Source (Host)
-! Target (Container)
-! Port(s)
-|-
-| 1
-| Prometheus
-| <code>configs/prometheus</code>
-| <code>/etc/prometheus</code>
-| 9090
-|-
-| 2
-| SSH Exporter
-| <code>configs/ssh-exporter</code>
-| <code>/etc/ssh-exporter</code>
-| 9312
-|-
-| 3
-| Blackbox Exporter
-| <code>configs/blackbox-exporter</code>
-| <code>/etc/blackbox-exporter</code>
-| 9115
-|-
-| 4
-| Smokeping Prober
-| N/A
-| N/A
-| 9374
-|-
-| 5
-| Grafana
-| <code>data/grafana</code>
-| <code>/var/lib/grafana</code>
-| 3000
-|-
-| rowspan="2" | 6
-| rowspan="2" | Loki
-| <code>configs/loki</code>
-| <code>/etc/loki</code>
-| rowspan="2" | 3100
-|-
-| <code>data/loki</code>
-| <code>/tmp/loki</code>
-|}
-
-Do take note that any changes made to the Grafana dashboards, and any new logs ingested by Loki, will be reflected in the <code>data</code> folder of the host machine. '''Exercise caution when managing the content of the <code>data</code> folder.'''
-
-By default, the <code>unless-stopped</code> restart policy is applied to all the containers.
-
-Details and explanation regarding the configuration of each tool can be found in their respective wiki page.
