@@ -1,40 +1,61 @@
-= Documentation =
+= Introduction =
+This project explores the capabilities of Prometheus, its various exporters, and Grafana as a potential host and network monitoring system. The system setup is inspired from the following tools:
 
-The preliminary Docker Compose setup is ready and the documentation can be found [https://github.com/101011101001010/prometheus-grafana/wiki/Docker-Compose here].
+# Nagios
+# Smokeping
+# Graylog
 
-The old documentations for setting up Prometheus, Grafana, and the various exporters can still be found at the sidebar for reference.
+The table below illustrates the relationship between these tools:
 
-= Exploration Summary =
-== Prometheus Alert Manager ==
-* Simple alerts such as checking thresholds, etc., should be manageable.
-* Will need to further discuss what types of alerts we want before exploring further.
+{| class="wikitable"
+! S/N
+! Tool used in this project
+! Inspired from
+! Description
+|-
+| rowspan="3" | <nowiki>#1</nowiki>
+| Node Exporter
+| rowspan="3" | Nagios
+| rowspan="3" | Collects metrics pertaining to a host - ex. RAM, memory, load, response time, SSH status, etc.
+|-
+| Blackbox Exporter
+|-
+| SSH Exporter
+|-
+| <nowiki>#2</nowiki>
+| Smokeping Prober
+| Smokeping
+| Sends out a burst of pings at set interval and stores the results as a histogram.
+|-
+| rowspan="2" | <nowiki>#3</nowiki>
+| Grafana Loki
+| rowspan="2" | Graylog
+| Collects and stores logs pushed by Promtail.
+|-
+| Grafana Promtail
+| Ingest and extract data labels from logs on a host for analysis.
+|}
 
-== Grafana ==
-* Generally, visualisation tools are not as powerful as the individual, dedicated dashboards.
-* Should still get the job done, but there will definitely be some tradeoffs.
+Prometheus acts as the central monitor and database for the listed exporters, pulling collected metrics from each and storing them in a time-series database. Grafana is used to create dashboards to visualise the metrics and logs in near real-time, pulling data from Prometheus and Loki at short, set intervals.
 
-== [Nagios] Node Exporter / SSH Exporter / Blackbox Exporter ==
-* Most metrics obtained in Nagios should be obtainable in Prometheus using Node, SSH, Blackbox exporters.
-* Metrics that are currently unobtainable '''''yet''''':
-** Flapping
-* Will need to verify results against actual Nagios dashboard.
+This repository contains the configuration files, and data (if any), for the various tools mentioned above, along with a Docker Compose configuration to quickly bring up the system via Docker.
 
-== [Smokeping] Smokeping Prober ==
-* Replicated "smokes" aren't as clear / obvious as Smokeping.
-* Smoke graphs are harder to read.
-* It still serves the purpose of burst pinging and showing variations.
-* Overview dashboard (top 5 X, top 5 Y) is tedious to replicate.
-* Will need to verify results against actual Smokeping dashboard.
+== Architecture Overview ==
+-- Pending import --
 
-== [PerfSONAR] Custom archive crawler ==
-* Data crawling is slow - ~5-10 minutes to crawl everything.
-* Replicating the dashboard on PerfSONAR is do-able, but not as detailed.
+= Installation =
+1. Download the necessary files from the repository's release page, and extract the content to a '''permanent''' location.
 
-== [Graylog] Loki and Promtail ==
-* Message overview is part of Grafana Explore.
-** Not a dashboard.
-** Need to manually enter query every time.
-* Current Graylog dashboards can be replicated, but multi-variable graphs seem impossible at the moment.
+<source lang="bash">
+sudo wget https://github.com/101011101001010/prometheus-grafana/releases/download/1.0.0/prometheus-server.tar.gz
+tar xvfz prometheus-server.tar.gz
+</source>
 
-== Docker Deployment ==
-* Work in progress.
+2. Run Docker Compose.
+
+<source lang="bash">
+docker-compose up -d
+</source>
+
+= Configuration =
+Details and explanation regarding the configuration of each tool can be found in their respective wiki page.
