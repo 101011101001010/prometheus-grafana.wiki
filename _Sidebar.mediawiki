@@ -6,6 +6,7 @@ __NOTOC__
 ----
 === Server-side configuration: ===
 === [[Prometheus|- Prometheus]] ===
+=== [[AlertManager|- AlertManager]] ===
 === [[Grafana|- Grafana]] ===
 === [[Loki|- Loki]] ===
 === [[SSH Exporter|- SSH Exporter]] ===
