@@ -3,7 +3,6 @@ __NOTOC__
 === [[Home|Home]] ===
 === [[Server Setup|Server Setup]] ===
 === [https://github.com/101011101001010/prometheus-node/wiki Remote Host Repository Wiki] ===
-=== [[Project Demo|Project Demo]] ===
 ----
 === Server-side configuration: ===
 === [[Prometheus|- Prometheus & AlertManager]] ===
