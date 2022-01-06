@@ -61,7 +61,5 @@ This project explores the capabilities of Prometheus, its various exporters, and
 
 This repository contains the configuration files, and data (if any), for the '''server-sided''' tools mentioned above, along with a Docker Compose configuration to quickly bring up those tools via Docker.
 
-'''Update: The PerfSONAR crawler has been temporarily removed from Compose.'''
-
 == Architecture Overview ==
 [[https://github.com/101011101001010/prometheus-grafana/blob/master/_wiki/Architecture.png]]
