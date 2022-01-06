@@ -64,4 +64,4 @@ This repository contains the configuration files, and data (if any), for the '''
 '''Update: The PerfSONAR crawler has been temporarily removed from Compose.'''
 
 == Architecture Overview ==
--- Pending import --
+[[https://github.com/101011101001010/prometheus-grafana/blob/master/_wiki/Architecture.png]]
