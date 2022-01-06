@@ -1,9 +1,14 @@
-'''Update: The crawler has been removed from Compose. Please refer to these instructions for now to get it up and running.'''
+'''The crawler has been re-added into Compose. Please see [https://github.com/101011101001010/prometheus-grafana/wiki/Server-Setup#perfsonar-crawler-target the server setup page on how to configure the crawler].'''
+<br/><br/>
 
+<s>The crawler has been removed from Compose. Please refer to these instructions for now to get it up and running.</s>
+
+<s>
 == Setup ==
 The crawler can run anywhere, but should ideally be running from the PerfSONAR server machine. The crawler is a Python application, and the files can be found in this repository under <code>perfsonar</code>. 
 
 Currently, the target URL needs to be modified in the code itself, at <code>line 38</code>. After changing the target URL, simply run <code>main.py</code> and the crawler will fire up and export to the <code>/metrics</code> endpoint.
+</s>
 
 == Things to note ==
 The workflow of the crawler is as follows:
