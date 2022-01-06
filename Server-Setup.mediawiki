@@ -3,6 +3,9 @@
 
 <source lang="bash">
 sudo wget https://github.com/101011101001010/prometheus-grafana/releases/download/1.0.0/prometheus-server.tar.gz
+</source>
+
+<source lang="bash">
 tar xvfz prometheus-server.tar.gz
 </source>
 
