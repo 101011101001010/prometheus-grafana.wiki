@@ -63,3 +63,29 @@ This repository contains the configuration files, and data (if any), for the '''
 
 == Architecture Overview ==
 [[https://github.com/101011101001010/prometheus-grafana/blob/master/_wiki/Architecture.png]]
+
+== Comparison Notes ==
+
+=== Grafana ===
+* Visualisation tools are not as powerful / lacking compared to dedicated dashboards provided by Nagios, Graylog, PerfSONAR, etc.
+** Applies to both generic (general graph capabilities) and dedicated (Graylog Accept/Reject graph) capabilities.
+* It should still get the job done, but there will definitely be some tradeoffs.
+
+=== Nagios vs Node Exporter, Blackbox Exporter, SSH Exporter ===
+* Most metrics obtained in Nagios are obtainable in Prometheus using Node, SSH, Blackbox exporters.
+* Some metrics require custom scripting + textfile collector for Node Exporter.
+** Script exports metrics to a .prom textfile --> collected by Node Exporter.
+* Configuration is split into three exporters.
+** Node Exporter runs on remote hosts, Blackbox and SSH runs on the server.
+** Setup can be more tedious than Nagios.
+
+=== Smokeping Prober ===
+* Replicated "smokes" aren't as clear / obvious as Smokeping.
+* Smoke graphs are harder to read.
+* It still serves the purpose of burst pinging and showing variations.
+* Overview dashboard (top 5 X, top 5 Y) is tedious to replicate.
+
+=== PerfSONAR Crawler ===
+* Data crawling is slow: ~10 minutes to crawl everything on SingAREN's archive.
+* Replicating the dashboard on PerfSONAR is do-able, but not as detailed (Grafana limitation).
+* The logic is imperfect and definitely needs further refinement.
