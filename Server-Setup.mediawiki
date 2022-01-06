@@ -79,3 +79,13 @@ smokeping-prober:
     - "157.245.207.125" # tells the prober to probe this IP address
     - "google.com" # tells the prober to probe this host
 </source>
+
+=== PerfSONAR Crawler Target ===
+The crawl target can be modified by passing the environment variable <code>url</code> in the Compose configuration.
+
+For example, to crawl from the url <code>192.168.1.129</code>:
+
+<source lang="yaml">
+environment:
+  - url=192.168.1.129 # set environment variable url to 192.168.1.129
+</source>
