@@ -92,3 +92,17 @@ For example, to crawl from the url <code>192.168.1.129</code>:
 environment:
   - url=192.168.1.129 # set environment variable url to 192.168.1.129
 </source>
+
+==== Build from source ====
+The crawler may be built from source by running the following command (replace <code>repository</code>, <code>tag</code>, and <code>./path/to/crawler</code> accordingly):
+
+<source>
+docker build -t repository:tag ./path/to/crawler
+</source>
+
+Modify the image configuration accordingly in <code>docker-compose.yml</code>:
+
+<source lang="yaml">
+perfsonar-exporter:
+  image: repository:tag # replace repository and tag accordingly
+</source>
