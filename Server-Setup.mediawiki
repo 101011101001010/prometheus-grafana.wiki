@@ -6,7 +6,7 @@ sudo wget https://github.com/101011101001010/prometheus-grafana/releases/downloa
 </source>
 
 <source lang="bash">
-tar -xvfz prometheus-server.tar.gz
+tar xvfz prometheus-server.tar.gz
 </source>
 
 2. Run Docker Compose.
