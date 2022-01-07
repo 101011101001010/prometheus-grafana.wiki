@@ -79,7 +79,7 @@ smokeping-prober:
 # Navigate to <code>Dashboard settings</code> (gear icon) at the <u>'''top right-hand corner'''</u>.
 # Click on <u>'''Save As...'''</u>.
 # Enter a different dashboard name.
-# The newly saved dashboard (different from the current one) can be configured to visualise metrics from a different remote host ([https://github.com/101011101001010/prometheus-grafana/wiki/Grafana#host-dashboard-configuration repeat these steps]).
+# The newly saved dashboard (different from the current one) can be configured to visualise metrics from a different remote host ([https://github.com/101011101001010/prometheus-grafana/wiki/Grafana#host-dashboard-configuration repeat these 3 steps]).
 
 == Data Sources ==
 
