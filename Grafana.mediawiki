@@ -2,6 +2,85 @@ Grafana can be used out of the box immediately. The dashboard can be found at <c
 
 Take note that changes made to the Grafana dashboard is reflected in the <code>data</code> folder on the host machine.
 
+== Currently available dashboards ==
+
+There are four dashboards available at the moment:
+
+# Home dashboard
+# PerfSONAR dashboard
+# Logs dashboard
+# Host dashboard
+
+The host dashboard is unique per remote host monitored. For example, if there are three remote hosts being monitored, there should be three host dashboards. However, the initial host dashboard needs to be duplicated and configured to visualise metrics from other remote hosts.
+
+== Host dashboard configuration ==
+
+# Navigate to <code>Dashboard settings</code> (gear icon) at the <u>'''top right-hand corner'''</u>.
+# Click on <u>'''variables'''</u>.
+# Modify the following variables accordingly (as configured in <code>prometheus.yml</code> unless stated otherwise):
+
+{|
+! Variable
+! Definition
+|-
+| ip 
+| <code>static_configs -> target -> host name</code> for '''Node Exporter, Smokeping Prober, and SSH Exporter (they should all be the same)'''.
+|-
+| port
+| <code>static_configs -> target -> port</code> for '''Node Exporter'''.
+|-
+| http
+| <code>static_configs -> target -> http endpoint</code> for '''Blackbox Exporter'''.
+|-
+| https
+| <code>static_configs -> target -> https endpoint</code> for '''Blackbox Exporter'''.
+|-
+| smokeping
+| Smokeping probe target as configured in <code>docker-compose.yml</code>.
+|}
+
+<u>'''Example:'''</u>
+
+'''<code>prometheus.yml</code>'''
+
+<source lang="yaml">
+- job_name: 'node_exporter_metrics'
+    static_configs:
+      - targets:
+        - 157.245.207.125:9100 # ip = 157.245.207.125, port = 9100
+
+- job_name: 'smokeping'
+    static_configs:
+      - targets: 
+          - 157.245.207.125 # same as node_exporter_metrics above
+
+- job_name: 'ssh'
+    static_configs:
+      - targets:
+        - 157.245.207.125:22 # same as node_exporter_metrics above (ip)
+
+- job_name: 'blackbox'
+    static_configs:
+      - targets:
+        - http://wjayteo.com # http 
+        - https://wjayteo.com # https
+</source>
+
+'''<code>docker-compose.yml</code>'''
+
+<source lang="yaml">
+smokeping-prober: 
+  command:
+    - "157.245.207.125" # smokeping
+</source>
+
+=== Duplicating the host dashboard ===
+
+# Navigate to <code>Dashboard settings</code> (gear icon) at the <u>'''top right-hand corner'''</u>.
+# Click on <u>'''Save As...'''</u>.
+# Enter a different dashboard name.
+# The newly saved dashboard (different from the current one) can be configured to visualise metrics from a different remote host ([https://github.com/101011101001010/prometheus-grafana/wiki/Grafana/_edit#host-dashboard-configuration repeat these steps]).
+
 == Data Sources ==
 
 Grafana can take in Prometheus metrics and Loki logs via the following steps:
