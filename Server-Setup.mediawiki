@@ -27,11 +27,14 @@ The table below illustrates the complete list of bind mounts and port(s) exposed
 ! Target (Container)
 ! Port(s)
 |-
-| 1
-| Prometheus
+| rowspan="2" | 1
+| rowspan="2" | Prometheus
 | <code>configs/prometheus</code>
 | <code>/etc/prometheus</code>
-| 9090
+| rowspan="2" | 9090
+|-
+| <code>/data/prometheus</code>
+| <code> /data </code>
 |-
 | 2
 | SSH Exporter
